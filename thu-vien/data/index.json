@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-25",
+  "categories": {
+    "excel-addin": "Excel Add-in",
+    "code-vba": "Code VBA",
+    "file-mau": "File mẫu Excel",
+    "access": "Access Tools",
+    "khac": "Công cụ văn phòng khác"
+  },
+  "products": [
+    {
+      "slug": "doc-so-tien-thanh-chu",
+      "name": "Add-in Đọc số tiền thành chữ (DocSo)",
+      "category": "excel-addin",
+      "description": "Thêm hàm =DocSo() vào Excel để chuyển số tiền thành chữ tiếng Việt, dùng ngay cho phiếu thu, phiếu chi, hóa đơn, bảng kê. Đọc đúng các cách nói \"mốt\", \"tư\", \"lăm\", \"lẻ\", \"không trăm\"; hỗ trợ đến hàng nghìn tỷ, số âm, tự viết hoa chữ đầu và thêm đơn vị như \"đồng\" ở cuối câu.",
+      "thumbnail": "",
+      "fileType": "xlam",
+      "fileSize": 17104,
+      "version": "1.0",
+      "priceType": "free",
+      "price": 0,
+      "createdAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "downloads": 0,
+      "ready": false
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add-in Đọc số tiền thành chữ (DocSo) · Thư viện VBA</title>
+<meta name="description" content="Thêm hàm =DocSo() vào Excel để chuyển số tiền thành chữ tiếng Việt, dùng ngay cho phiếu thu, phiếu chi, hóa đơn, bảng kê. Đọc đúng các cách nói &quot;mốt&quot;, &quot;tư&quot;, &quot;lăm&quot;, &quot;lẻ&quot;, &quot;không trăm&quot;; hỗ trợ đến hàng nghìn tỷ, số âm, tự viết hoa chữ đầu và thêm đơn vị như &quot;đồng&quot; ở cuối câu.">
+<link rel="canonical" href="https://duongvba.github.io/bio/thu-vien/doc-so-tien-thanh-chu/">
+<meta name="theme-color" content="#15966C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dương VBA">
+<meta property="og:url" content="https://duongvba.github.io/bio/thu-vien/doc-so-tien-thanh-chu/">
+<meta property="og:title" content="Add-in Đọc số tiền thành chữ (DocSo) · Thư viện VBA">
+<meta property="og:description" content="Thêm hàm =DocSo() vào Excel để chuyển số tiền thành chữ tiếng Việt, dùng ngay cho phiếu thu, phiếu chi, hóa đơn, bảng kê. Đọc đúng các cách nói &quot;mốt&quot;, &quot;tư&quot;, &quot;lăm&quot;, &quot;lẻ&quot;, &quot;không trăm&quot;; hỗ trợ đến hàng nghìn tỷ, số âm, tự viết hoa chữ đầu và thêm đơn vị như &quot;đồng&quot; ở cuối câu.">
+<meta property="og:image" content="https://duongvba.github.io/bio/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../thu-vien/assets/thu-vien.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Add-in Đọc số tiền thành chữ (DocSo)","description":"Thêm hàm =DocSo() vào Excel để chuyển số tiền thành chữ tiếng Việt, dùng ngay cho phiếu thu, phiếu chi, hóa đơn, bảng kê. Đọc đúng các cách nói \"mốt\", \"tư\", \"lăm\", \"lẻ\", \"không trăm\"; hỗ trợ đến hàng nghìn tỷ, số âm, tự viết hoa chữ đầu và thêm đơn vị như \"đồng\" ở cuối câu.","url":"https://duongvba.github.io/bio/thu-vien/doc-so-tien-thanh-chu/","applicationCategory":"BusinessApplication","operatingSystem":"Windows","softwareVersion":"1.0","datePublished":"2026-12-24","dateModified":"2026-12-24","image":"https://duongvba.github.io/bio/og.jpg","offers":{"@type":"Offer","price":0,"priceCurrency":"VND"},"author":{"@type":"Person","name":"Dương VBA","url":"https://duongvba.github.io/bio/"}}</script>
+</head>
+<body>
+<header id="hdr">
+  <div class="bar">
+    <button id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="../../"><img src="../../logo.jpg" alt="Logo Giúp việc văn phòng" width="42" height="42"><span><b>Dương <em>VBA</em></b><small>Giúp việc văn phòng</small></span></a>
+    <nav class="menu" id="menu" aria-label="Mục chính">
+      <a href="../../">Trang chủ</a><a href="../../#giai-phap">Giải pháp</a><a href="../../#cong-cu">Công cụ</a><a class="on" href="../../thu-vien/">Thư viện</a><a href="../../#dich-vu">Dịch vụ</a><a href="../../#lien-he">Liên hệ</a>
+    </nav>
+    <a class="btn b-main" href="https://zalo.me/0979992697" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg><span class="lg">Nhắn&nbsp;</span>Zalo</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="../../">Trang chủ</a><span>/</span><a href="../">Thư viện</a><span>/</span><a href="../?cat=excel-addin">Excel Add-in</a></nav>
+  <div class="detail">
+    <div class="dhead">
+      <span class="eyebrow">Excel Add-in</span>
+      <h1>Add-in Đọc số tiền thành chữ (DocSo)</h1>
+      <p class="desc">Thêm hàm <code>=DocSo()</code> vào Excel để chuyển số tiền thành chữ tiếng Việt, dùng ngay cho phiếu thu, phiếu chi, hóa đơn, bảng kê. Đọc đúng các cách nói &quot;mốt&quot;, &quot;tư&quot;, &quot;lăm&quot;, &quot;lẻ&quot;, &quot;không trăm&quot;; hỗ trợ đến hàng nghìn tỷ, số âm, tự viết hoa chữ đầu và thêm đơn vị như &quot;đồng&quot; ở cuối câu.</p>
+    </div>
+    <article class="dbody">
+      <section class="sec"><h2>Hướng dẫn sử dụng</h2><ol class="steps"><li>Tải file <code>Add-inDocSo.xlam</code>, chuột phải vào file → Properties → tích <strong>Unblock</strong> → OK (Windows chặn macro của file tải từ Internet).</li><li>Mở Excel → File → Options → Add-ins → ở ô Manage chọn <strong>Excel Add-ins</strong> → Go… → Browse… → chọn file vừa tải → OK.</li><li>Gõ <code>=DocSo(A1)</code> để đọc số ở ô A1, ví dụ 1250000 → &quot;Một triệu hai trăm năm mươi nghìn&quot;.</li><li>Thêm đơn vị vào cuối câu: <code>=DocSo(A1,&quot;đồng&quot;)</code> → &quot;Một triệu hai trăm năm mươi nghìn đồng&quot;.</li><li>Số lẻ được làm tròn về số nguyên; tối đa 15 chữ số. Ô trống trả về rỗng, ô không phải số báo #VALUE!, số quá lớn báo #NUM!.</li></ol></section>
+      
+      
+      <section class="sec"><h2>Lịch sử phiên bản</h2><ol class="log"><li><b>v1.0</b><time datetime="2026-12-24">24/12/2026</time><p>Phát hành đầu tiên: hàm DocSo(số, [đơn vị]), hỗ trợ đến hàng nghìn tỷ và số âm.</p></li></ol></section>
+    </article>
+    <aside class="aside">
+      <div class="box dl">
+        <span class="price-big">Miễn phí</span>
+        <span class="btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Link tải đang được chuẩn bị</span><p class="note">File đang được kiểm tra trước khi công khai. Cần gấp? Nhắn <a href="https://zalo.me/0979992697" target="_blank" rel="noopener">Zalo 0979 992 697</a>.</p>
+      </div>
+      <div class="box">
+        <dl class="specs">
+          <div><dt>Danh mục</dt><dd>Excel Add-in</dd></div>
+          <div><dt>Phiên bản</dt><dd>1.0</dd></div>
+          <div><dt>Định dạng</dt><dd>.xlam · 17 KB</dd></div>
+          <div><dt>Tương thích</dt><dd>Microsoft Excel trên Windows có bật macro (cài dạng add-in .xlam). Không chạy trên Excel Online.</dd></div>
+          <div><dt>Cập nhật</dt><dd><time datetime="2026-12-24">24/12/2026</time></dd></div>
+          
+        </dl>
+      </div>
+      <div class="box">
+        <div class="share">
+          <a class="btn b-ghost" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fduongvba.github.io%2Fbio%2Fthu-vien%2Fdoc-so-tien-thanh-chu%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.2H8.5V13h2.7v8"/></svg>Facebook</a>
+          <button class="btn b-ghost" type="button" id="copy" data-url="https://duongvba.github.io/bio/thu-vien/doc-so-tien-thanh-chu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Sao chép link</button>
+          <button class="btn b-ghost" type="button" id="nshare" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Chia sẻ</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{const t=document.getElementById('toast'),say=m=>{t.textContent=m;t.classList.add('show');clearTimeout(say.k);say.k=setTimeout(()=>t.classList.remove('show'),1800)};
+const c=document.getElementById('copy'),u=c.dataset.url;
+c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);say('Đã sao chép link')}catch(e){prompt('Sao chép link:',u)}});
+const n=document.getElementById('nshare');if(navigator.share){n.hidden=false;n.addEventListener('click',()=>navigator.share({title:document.title,url:u}).catch(()=>{}))}}
+</script>
+<footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="../../thu-vien/">Thư viện VBA</a> · <a href="https://zalo.me/0979992697" target="_blank" rel="noopener">Zalo 0979 992 697</a></span></div></footer>
+<script>
+{const b=document.getElementById('burger'),m=document.getElementById('menu');
+const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',e=>{e.stopPropagation();set(!m.classList.contains('open'))});
+document.addEventListener('click',e=>{if(!m.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
+</script>
+</body>
+</html>

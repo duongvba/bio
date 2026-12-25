@@ -1,0 +1,34 @@
+{
+  "id": "docso",
+  "slug": "doc-so-tien-thanh-chu",
+  "name": "Add-in Đọc số tiền thành chữ (DocSo)",
+  "category": "excel-addin",
+  "description": "Thêm hàm `=DocSo()` vào Excel để chuyển số tiền thành chữ tiếng Việt, dùng ngay cho phiếu thu, phiếu chi, hóa đơn, bảng kê. Đọc đúng các cách nói \"mốt\", \"tư\", \"lăm\", \"lẻ\", \"không trăm\"; hỗ trợ đến hàng nghìn tỷ, số âm, tự viết hoa chữ đầu và thêm đơn vị như \"đồng\" ở cuối câu.",
+  "thumbnail": "",
+  "gallery": [],
+  "videoUrl": "",
+  "fileUrl": "",
+  "fileType": "xlam",
+  "fileSize": 17104,
+  "version": "1.0",
+  "compatibility": "Microsoft Excel trên Windows có bật macro (cài dạng add-in .xlam). Không chạy trên Excel Online.",
+  "priceType": "free",
+  "price": 0,
+  "instructions": [
+    "Tải file `Add-inDocSo.xlam`, chuột phải vào file → Properties → tích **Unblock** → OK (Windows chặn macro của file tải từ Internet).",
+    "Mở Excel → File → Options → Add-ins → ở ô Manage chọn **Excel Add-ins** → Go… → Browse… → chọn file vừa tải → OK.",
+    "Gõ `=DocSo(A1)` để đọc số ở ô A1, ví dụ 1250000 → \"Một triệu hai trăm năm mươi nghìn\".",
+    "Thêm đơn vị vào cuối câu: `=DocSo(A1,\"đồng\")` → \"Một triệu hai trăm năm mươi nghìn đồng\".",
+    "Số lẻ được làm tròn về số nguyên; tối đa 15 chữ số. Ô trống trả về rỗng, ô không phải số báo #VALUE!, số quá lớn báo #NUM!."
+  ],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-24",
+      "notes": "Phát hành đầu tiên: hàm DocSo(số, [đơn vị]), hỗ trợ đến hàng nghìn tỷ và số âm."
+    }
+  ],
+  "published": true,
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24"
+}

@@ -1,0 +1,81 @@
+# Cấu hình Pages CMS (app.pagescms.org) cho Thư viện VBA.
+# Chỉ người có quyền ghi vào repo mới đăng nhập sửa được. File phần mềm KHÔNG upload ở đây:
+# tải lên GitHub Releases rồi dán link vào ô "Link tải".
+media:
+  input: thu-vien/media
+  output: /bio/thu-vien/media
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: thu-vien
+    label: Thư viện VBA
+    type: collection
+    path: thu-vien/data/products
+    format: json
+    filename: '{fields.slug}.json'
+    view:
+      fields: [name, category, version, published]
+    fields:
+      - { name: published, label: Công khai, type: boolean, default: false, description: "Tắt = bản nháp, không hiện trên web." }
+      - { name: name, label: Tên sản phẩm, type: string, required: true }
+      - name: slug
+        label: Đường dẫn (slug)
+        type: string
+        required: true
+        pattern: { regex: '^[a-z0-9]+(-[a-z0-9]+)*$', message: 'Chữ thường không dấu, số và dấu gạch ngang. Ví dụ: doc-so-tien-thanh-chu' }
+        description: "Trang sẽ là /bio/thu-vien/<slug>/ – đừng đổi sau khi đã chia sẻ link."
+      - name: id
+        label: Mã (id)
+        type: string
+        required: true
+        pattern: { regex: '^[a-z0-9-]+$', message: 'Chữ thường không dấu, số, gạch ngang' }
+      - name: category
+        label: Danh mục
+        type: select
+        required: true
+        options:
+          values:
+            - { value: excel-addin, label: Excel Add-in }
+            - { value: code-vba, label: Code VBA }
+            - { value: file-mau, label: File mẫu Excel }
+            - { value: access, label: Access Tools }
+            - { value: khac, label: Công cụ văn phòng khác }
+      - { name: description, label: Mô tả, type: text, required: true, description: "Dùng `dấu huyền` để hiện code, **hai dấu sao** để in đậm." }
+      - { name: thumbnail, label: Ảnh bìa, type: image, description: "Ảnh thật của công cụ (16:10). Để trống sẽ dùng bìa chữ theo danh mục." }
+      - { name: gallery, label: Ảnh chụp màn hình, type: image, list: true }
+      - { name: videoUrl, label: Link video TikTok/YouTube, type: string }
+      - name: fileUrl
+        label: Link tải (GitHub Releases)
+        type: string
+        pattern: { regex: '^(|https://github\.com/duongvba/[\w.-]+/releases/download/[^/?#]+/[^/?#]+)$', message: 'Chỉ nhận link GitHub Releases của duongvba. Sản phẩm trả phí để trống.' }
+        description: "Để trống = nút tải hiện 'đang chuẩn bị'. Sản phẩm trả phí luôn để trống."
+      - name: fileType
+        label: Định dạng file
+        type: select
+        required: true
+        options:
+          values: [xlam, xla, xlsm, xlsb, bas, cls, frm, zip, accdb]
+      - { name: fileSize, label: Dung lượng (byte), type: number, required: true, description: "Xem trong Properties của file, dòng Size (số byte). Tối đa 100 MB." }
+      - { name: version, label: Phiên bản, type: string, required: true, default: "1.0" }
+      - { name: compatibility, label: Tương thích, type: string, required: true }
+      - name: priceType
+        label: Loại giá
+        type: select
+        required: true
+        default: free
+        options:
+          values:
+            - { value: free, label: Miễn phí }
+            - { value: paid, label: Trả phí }
+      - { name: price, label: Giá (đồng), type: number, default: 0 }
+      - { name: instructions, label: Các bước hướng dẫn, type: text, list: true }
+      - name: changelog
+        label: Lịch sử phiên bản
+        type: object
+        list: true
+        fields:
+          - { name: version, label: Phiên bản, type: string, required: true }
+          - { name: date, label: Ngày, type: date, required: true }
+          - { name: notes, label: Thay đổi, type: text, required: true }
+      - { name: createdAt, label: Ngày đăng, type: date, required: true }
+      - { name: updatedAt, label: Ngày cập nhật, type: date, required: true }

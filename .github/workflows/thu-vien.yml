@@ -1,0 +1,53 @@
+# Dựng và đăng website (trang chủ + Thư viện VBA) lên GitHub Pages.
+# Chạy mỗi khi có thay đổi trên nhánh main (kể cả khi sửa sản phẩm qua Pages CMS), mỗi đêm để cập nhật lượt tải,
+# hoặc bấm tay ở tab Actions.
+# Dữ liệu sai quy tắc (đuôi file, dung lượng, link tải không mở được, link không phải GitHub Releases của duongvba…)
+# → job báo đỏ, website giữ nguyên bản cũ, không công khai gì mới.
+# Cần: Settings → Pages → Build and deployment → Source = "GitHub Actions".
+name: Dang website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 20 * * *'        # 03:17 sáng giờ Việt Nam: cập nhật lượt tải
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kiểm tra dữ liệu, mở thử link tải, dựng Thư viện
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/build-thu-vien.mjs --check-urls --stats
+      - name: Gói website (bỏ file cấu hình)
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'tools' --exclude '.pages.yml' --exclude 'HUONG-DAN-THU-VIEN.md' --exclude '.generated' ./ _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
