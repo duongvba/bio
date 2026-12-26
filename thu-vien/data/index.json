@@ -9,6 +9,22 @@
   },
   "products": [
     {
+      "slug": "dem-mau-tong-theo-mau",
+      "name": "Add-in Đếm và cộng theo màu ô (DemMau)",
+      "category": "excel-addin",
+      "description": "Thêm hàm =DemMau() đếm số ô và =TongTheoMau() cộng tiền theo màu nền ô, dùng cho bảng công nợ, chấm công, theo dõi đơn hàng được tô màu đánh dấu. Ô gộp chỉ tính một lần, tự bỏ qua chữ, ô trống và ô lỗi. Kèm tab Dương VBA trên thanh Ribbon với nút \"Tính lại\" và \"Thống kê màu\" để liệt kê mọi màu trong vùng chọn ra sheet mới.",
+      "thumbnail": "",
+      "fileType": "xlam",
+      "fileSize": 9332,
+      "version": "1.0",
+      "priceType": "free",
+      "price": 0,
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "downloads": 0,
+      "ready": false
+    },
+    {
       "slug": "doc-so-tien-thanh-chu",
       "name": "Add-in Đọc số tiền thành chữ (DocSo)",
       "category": "excel-addin",

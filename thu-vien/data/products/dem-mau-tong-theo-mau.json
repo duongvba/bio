@@ -1,0 +1,35 @@
+{
+  "id": "demmau",
+  "slug": "dem-mau-tong-theo-mau",
+  "name": "Add-in Đếm và cộng theo màu ô (DemMau)",
+  "category": "excel-addin",
+  "description": "Thêm hàm `=DemMau()` đếm số ô và `=TongTheoMau()` cộng tiền theo màu nền ô, dùng cho bảng công nợ, chấm công, theo dõi đơn hàng được tô màu đánh dấu. Ô gộp chỉ tính một lần, tự bỏ qua chữ, ô trống và ô lỗi. Kèm tab **Dương VBA** trên thanh Ribbon với nút \"Tính lại\" và \"Thống kê màu\" để liệt kê mọi màu trong vùng chọn ra sheet mới.",
+  "thumbnail": "",
+  "gallery": [],
+  "videoUrl": "",
+  "fileUrl": "",
+  "fileType": "xlam",
+  "fileSize": 9332,
+  "version": "1.0",
+  "compatibility": "Microsoft Excel 2010 trở lên trên Windows có bật macro (cài dạng add-in .xlam). Không chạy trên Excel Online.",
+  "priceType": "free",
+  "price": 0,
+  "instructions": [
+    "Tải file add-in, chuột phải vào file → Properties → tích **Unblock** → OK (Windows chặn macro của file tải từ Internet).",
+    "Mở Excel → File → Options → Add-ins → ở ô Manage chọn **Excel Add-ins** → Go… → Browse… → chọn file vừa tải → OK. Thanh Ribbon sẽ có thêm tab **Dương VBA**.",
+    "Đếm số ô cùng màu với ô mẫu: `=DemMau(H11:H40, E6)`, trong đó E6 là ô đã tô màu cần đếm.",
+    "Cộng các số trong những ô cùng màu: `=TongTheoMau(H11:H40, E6)`.",
+    "Excel không tự tính lại khi chỉ đổi màu ô: tô màu xong bấm nút **Tính lại** trên tab Dương VBA (hoặc F9).",
+    "Chọn một vùng rồi bấm **Thống kê màu** để ra sheet mới liệt kê từng màu, số ô và tổng tiền. Nút này tính cả màu do Conditional Formatting tạo ra; còn hai hàm chỉ đọc màu nền tô tay."
+  ],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-26",
+      "notes": "Phát hành đầu tiên: hàm DemMau, TongTheoMau và tab Ribbon Dương VBA (Tính lại, Thống kê màu)."
+    }
+  ],
+  "published": true,
+  "createdAt": "2026-12-26",
+  "updatedAt": "2026-12-26"
+}
