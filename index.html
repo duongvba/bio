@@ -332,11 +332,22 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('.vp');if(!a||!canEmbed)return;
   const box=a.closest('.card')?.querySelector('.thumb');if(!box||box.querySelector('iframe'))return;
   e.preventDefault();
+  stopVideo();                       /* chỉ phát 1 video: đóng video đang mở, trả lại ảnh bìa */
   const f=document.createElement('iframe');
   f.src='https://www.tiktok.com/player/v1/'+a.dataset.id+'?autoplay=1&music_info=0&description=0&rel=0';
   f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Video TikTok';
-  box.replaceChildren(f);box.removeAttribute('href');
+  playing={box,kids:[...box.childNodes],href:box.getAttribute('href')};
+  box.replaceChildren(f);box.removeAttribute('href');vio.observe(box);
 });
+var playing=null;
+function stopVideo(){
+  if(!playing)return;
+  const {box,kids,href}=playing;playing=null;vio.unobserve(box);
+  box.replaceChildren(...kids);if(href)box.setAttribute('href',href);
+}
+/* Lọc danh mục hoặc cuộn khung video ra khỏi màn hình cũng dừng video */
+document.getElementById('filter').addEventListener('click',stopVideo,true);
+const vio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting&&playing&&en.target===playing.box){vio.unobserve(en.target);stopVideo()}}),{threshold:0});
 
 /* PDF Vạn Năng: công cụ tiêu biểu (tên lấy từ app), mọi nút mở app */
 const PV='https://duongvba.github.io/pdfvannang/';
