@@ -6,11 +6,13 @@
 # Cần: Settings → Pages → Build and deployment → Source = "GitHub Actions".
 name: Dang website
 
+# ĐANG TẮT TỰ ĐỘNG: website vẫn đăng theo cách cũ (Deploy from branch).
+# Khi đã tạo Release và chuyển Pages sang "GitHub Actions", bỏ dấu # ở 4 dòng dưới để bật lại.
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: '17 20 * * *'        # 03:17 sáng giờ Việt Nam: cập nhật lượt tải
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: '17 20 * * *'      # 03:17 sáng giờ Việt Nam: cập nhật lượt tải
   workflow_dispatch:
 
 permissions:
