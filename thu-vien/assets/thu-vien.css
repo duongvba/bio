@@ -124,7 +124,7 @@ header{position:sticky;top:0;z-index:30;padding:10px max(12px,2.5vw) 0}
 .specs div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .specs div:last-child{border-bottom:0}.specs dt{color:var(--soft)}.specs dd{margin:0;font-weight:500}
 .share{display:flex;flex-wrap:wrap;gap:8px}
-.share .btn{min-height:42px;padding:0 16px;font-size:14.5px;flex:1}
+.share .btn{min-height:42px;padding:0 14px;font-size:14.5px;flex:1 1 auto;white-space:nowrap}
 .log{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
 .log li{position:relative;padding:0 0 18px 22px}
 .log li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--em)}

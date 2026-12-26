@@ -175,7 +175,7 @@ ${extra}</head>
     <button id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <a class="brand" href="${root}"><img src="${root}logo.jpg" alt="Logo Giúp việc văn phòng" width="42" height="42"><span><b>Dương <em>VBA</em></b><small>Giúp việc văn phòng</small></span></a>
     <nav class="menu" id="menu" aria-label="Mục chính">
-      <a href="${root}">Trang chủ</a><a href="${root}#giai-phap">Giải pháp</a><a href="${root}#cong-cu">Công cụ</a><a class="on" href="${root}thu-vien/">Thư viện</a><a href="${root}#dich-vu">Dịch vụ</a><a href="${root}#lien-he">Liên hệ</a>
+      <a href="${root}">Trang chủ</a><a href="${root}#giai-phap">Giải pháp</a><a href="${root}#cong-cu">Công cụ</a><a class="on" href="${root}thu-vien/">Tải về</a><a href="${root}#dich-vu">Dịch vụ</a><a href="${root}#lien-he">Liên hệ</a>
     </nav>
     <a class="btn b-main" href="${ZALO}" target="_blank" rel="noopener">${ic('zalo')}<span class="lg">Nhắn&nbsp;</span>Zalo</a>
   </div>
@@ -277,7 +277,7 @@ for (const p of products) {
     extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`,
   }) + `
 <main class="wrap">
-  <nav class="crumb" aria-label="Đường dẫn"><a href="../../">Trang chủ</a><span>/</span><a href="../">Thư viện</a><span>/</span><a href="../?cat=${p.category}">${esc(cat.name)}</a></nav>
+  <nav class="crumb" aria-label="Đường dẫn"><a href="../../">Trang chủ</a><span>/</span><a href="../">Tải về</a><span>/</span><a href="../?cat=${p.category}">${esc(cat.name)}</a></nav>
   <div class="detail">
     <div class="dhead">
       ${p.thumbnail ? cover(p, '../') : `<span class="eyebrow">${esc(cat.name)}</span>`}
