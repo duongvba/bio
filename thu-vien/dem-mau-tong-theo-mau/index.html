@@ -29,7 +29,7 @@
     <nav class="menu" id="menu" aria-label="Mục chính">
       <a href="../../">Trang chủ</a><a href="../../#giai-phap">Giải pháp</a><a href="../../#cong-cu">Công cụ</a><a class="on" href="../../thu-vien/">Tải về</a><a href="../../#dich-vu">Dịch vụ</a><a href="../../#lien-he">Liên hệ</a>
     </nav>
-    <a class="btn b-main" href="https://zalo.me/0979992697" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg><span class="lg">Nhắn&nbsp;</span>Zalo</a>
+    <a class="btn b-main" href="https://zalo.me/0979992697"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg><span class="lg">Nhắn&nbsp;</span>Zalo</a>
   </div>
 </header>
 
@@ -79,7 +79,7 @@ const c=document.getElementById('copy'),u=c.dataset.url;
 c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);say('Đã sao chép link')}catch(e){prompt('Sao chép link:',u)}});
 const n=document.getElementById('nshare');if(navigator.share){n.hidden=false;n.addEventListener('click',()=>navigator.share({title:document.title,url:u}).catch(()=>{}))}}
 </script>
-<footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="../../thu-vien/">Thư viện VBA</a> · <a href="https://zalo.me/0979992697" target="_blank" rel="noopener">Zalo 0979 992 697</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="../../thu-vien/">Thư viện VBA</a> · <a href="https://zalo.me/0979992697">Zalo 0979 992 697</a></span></div></footer>
 <script>
 {const b=document.getElementById('burger'),m=document.getElementById('menu');
 const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};

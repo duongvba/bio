@@ -177,12 +177,12 @@ ${extra}</head>
     <nav class="menu" id="menu" aria-label="Mục chính">
       <a href="${root}">Trang chủ</a><a href="${root}#giai-phap">Giải pháp</a><a href="${root}#cong-cu">Công cụ</a><a class="on" href="${root}thu-vien/">Tải về</a><a href="${root}#dich-vu">Dịch vụ</a><a href="${root}#lien-he">Liên hệ</a>
     </nav>
-    <a class="btn b-main" href="${ZALO}" target="_blank" rel="noopener">${ic('zalo')}<span class="lg">Nhắn&nbsp;</span>Zalo</a>
+    <a class="btn b-main" href="${ZALO}">${ic('zalo')}<span class="lg">Nhắn&nbsp;</span>Zalo</a>
   </div>
 </header>
 `;
 const foot = root => `
-<footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="${root}thu-vien/">Thư viện VBA</a> · <a href="${ZALO}" target="_blank" rel="noopener">Zalo 0979 992 697</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="${root}thu-vien/">Thư viện VBA</a> · <a href="${ZALO}">Zalo 0979 992 697</a></span></div></footer>
 <script>
 {const b=document.getElementById('burger'),m=document.getElementById('menu');
 const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
@@ -267,10 +267,10 @@ for (const p of products) {
     author: { '@type': 'Person', name: 'Dương VBA', url: `${SITE}${BASE}/` },
   };
   const action = p.priceType === 'paid'
-    ? `<a class="btn b-main" href="${ZALO}" target="_blank" rel="noopener">${ic('zalo')}Liên hệ mua qua Zalo</a><p class="note">Sản phẩm trả phí không có link tải công khai. Nhắn Zalo 0979 992 697 để nhận file và hướng dẫn cài đặt.</p>`
+    ? `<a class="btn b-main" href="${ZALO}">${ic('zalo')}Liên hệ mua qua Zalo</a><p class="note">Sản phẩm trả phí không có link tải công khai. Nhắn Zalo 0979 992 697 để nhận file và hướng dẫn cài đặt.</p>`
     : ready
       ? `<a class="btn b-main" href="${esc(p.fileUrl)}" rel="noopener" data-dl>${ic('dl')}Tải về (.${esc(p.fileType)}, ${fmtSize(p.fileSize)})</a><p class="note">File tải từ kho GitHub chính chủ của Dương VBA. Sau khi tải, chuột phải vào file → Properties → tích <strong>Unblock</strong> để Excel cho chạy macro.</p>`
-      : `<span class="btn" aria-disabled="true">${ic('clock')}Link tải đang được chuẩn bị</span><p class="note">File đang được kiểm tra trước khi công khai. Cần gấp? Nhắn <a href="${ZALO}" target="_blank" rel="noopener">Zalo 0979 992 697</a>.</p>`;
+      : `<span class="btn" aria-disabled="true">${ic('clock')}Link tải đang được chuẩn bị</span><p class="note">File đang được kiểm tra trước khi công khai. Cần gấp? Nhắn <a href="${ZALO}">Zalo 0979 992 697</a>.</p>`;
 
   const html = head({
     title: `${p.name} · Thư viện VBA`, desc, url, image, root: '../../',
