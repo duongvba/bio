@@ -80,6 +80,7 @@ c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);
 const n=document.getElementById('nshare');if(navigator.share){n.hidden=false;n.addEventListener('click',()=>navigator.share({title:document.title,url:u}).catch(()=>{}))}}
 </script>
 <footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="../../thu-vien/">Thư viện VBA</a> · <a href="https://zalo.me/0979992697">Zalo 0979 992 697</a></span></div></footer>
+<script src="../../zalo.js" defer></script>
 <script>
 {const b=document.getElementById('burger'),m=document.getElementById('menu');
 const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};

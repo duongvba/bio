@@ -183,6 +183,7 @@ ${extra}</head>
 `;
 const foot = root => `
 <footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="${root}thu-vien/">Thư viện VBA</a> · <a href="${ZALO}">Zalo 0979 992 697</a></span></div></footer>
+<script src="${root}zalo.js" defer></script>
 <script>
 {const b=document.getElementById('burger'),m=document.getElementById('menu');
 const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
