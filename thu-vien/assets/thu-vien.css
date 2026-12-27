@@ -75,7 +75,7 @@ header{position:sticky;top:0;z-index:30;padding:10px max(12px,2.5vw) 0}
 .card h3{font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
 .card p{color:var(--soft);font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .meta{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--soft);border-top:1px dashed var(--line)}
-.price{font-weight:700;color:var(--em-d)}.price.paid{color:light-dark(#b45309,#f5b041)}
+.price{font-weight:700;color:var(--em-d);white-space:nowrap}.price.paid{color:light-dark(#b45309,#f5b041)}
 
 /* Ảnh bìa: dùng thumbnail thật nếu có, không thì bìa chữ theo danh mục (không phải ảnh giả lập sản phẩm) */
 .cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--c1,#e7f4ee);display:block}
@@ -92,6 +92,12 @@ header{position:sticky;top:0;z-index:30;padding:10px max(12px,2.5vw) 0}
 .cat-access{--c1:#9b2c3b;--c2:#d4596a;--c3:#5c1622}
 .cat-khac{--c1:#6b4fa1;--c2:#9c84d4;--c3:#3d2b63}
 .cover .gen{z-index:0}.cover .gen>*{position:relative;z-index:1}
+/* Chưa có ảnh thật: chỉ là dải màu mỏng theo danh mục, không chiếm chỗ */
+.cover.no-img{aspect-ratio:auto;height:58px}
+.cover.no-img .gen{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0 16px}
+.cover.no-img .gen svg{width:24px;height:24px}
+.cover.no-img .gen b{font-size:14.5px;font-weight:700}
+.cover.no-img .ext{top:50%;transform:translateY(-50%)}
 
 /* Trạng thái rỗng */
 .empty{grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);color:var(--soft)}

@@ -197,7 +197,7 @@ const cover = (p, prefix, big = false) => {
   const inner = p.thumbnail
     ? `<img src="${esc(imgSrc(p.thumbnail, prefix))}" alt="${esc(p.name)}" loading="lazy">`
     : `<span class="gen">${ic(c.icon)}<b>${esc(c.name)}</b></span>`;
-  return `<span class="cover cat-${p.category}">${inner}<span class="ext">.${esc(p.fileType)}</span>${big ? '' : ''}</span>`;
+  return `<span class="cover cat-${p.category}${p.thumbnail ? '' : ' no-img'}">${inner}<span class="ext">.${esc(p.fileType)}</span>${big ? '' : ''}</span>`;
 };
 
 /* ---------- dữ liệu công khai (chỉ trường cần cho trang) ---------- */
@@ -213,7 +213,7 @@ const pub = products
 writeFileSync(join(LIB, 'data', 'index.json'), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), categories: Object.fromEntries(Object.entries(CATEGORIES).map(([k, v]) => [k, v.name])), products: pub }, null, 2) + '\n');
 
 /* ---------- trang danh sách ---------- */
-const card = p => `<a class="card" href="${p.slug}/" data-slug="${p.slug}">${cover(products.find(x => x.slug === p.slug), '')}<span class="body"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><span class="meta"><span>${esc(CATEGORIES[p.category].name)} · v${esc(p.version)}<span class="dlc"></span></span><span class="price${p.priceType === 'paid' ? ' paid' : ''}">${fmtPrice(p)}</span></span></span></a>`;
+const card = p => `<a class="card" href="${p.slug}/" data-slug="${p.slug}">${cover(products.find(x => x.slug === p.slug), '')}<span class="body"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><span class="meta"><span>Phiên bản ${esc(p.version)}<span class="dlc"></span></span><span class="price${p.priceType === 'paid' ? ' paid' : ''}">${fmtPrice(p)}</span></span></span></a>`;
 const listDesc = 'Thư viện VBA của Dương VBA: Excel Add-in, code VBA, file mẫu Excel và công cụ Access giúp tự động hóa công việc văn phòng. Tải miễn phí hoặc liên hệ mua qua Zalo.';
 const catCounts = Object.fromEntries(Object.keys(CATEGORIES).map(k => [k, pub.filter(p => p.category === k).length]));
 const listing = head({ title: 'Thư viện VBA · Dương VBA', desc: listDesc, url: LIB_URL, image: `${SITE}${BASE}/og.jpg`, root: '../' }) + `
