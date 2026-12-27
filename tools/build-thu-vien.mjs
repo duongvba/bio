@@ -206,14 +206,14 @@ const pub = products
     slug: p.slug, name: p.name, category: p.category, description: plain(p.description),
     thumbnail: p.thumbnail ? imgSrc(p.thumbnail, '') : '', fileType: p.fileType, fileSize: p.fileSize,
     version: p.version, priceType: p.priceType, price: p.price, createdAt: p.createdAt, updatedAt: p.updatedAt,
-    downloads: stats.downloads[p.slug] ?? 0, ready: p.priceType === 'paid' || !!p.fileUrl,
+    downloads: stats.downloads[p.slug] ?? 0, fileUrl: p.fileUrl || '', ready: p.priceType === 'paid' || !!p.fileUrl,
   }))
   .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.name.localeCompare(b.name, 'vi'));
 
 writeFileSync(join(LIB, 'data', 'index.json'), JSON.stringify({ updated: new Date().toISOString().slice(0, 10), categories: Object.fromEntries(Object.entries(CATEGORIES).map(([k, v]) => [k, v.name])), products: pub }, null, 2) + '\n');
 
 /* ---------- trang danh sách ---------- */
-const card = p => `<a class="card" href="${p.slug}/" data-slug="${p.slug}">${cover(products.find(x => x.slug === p.slug), '')}<span class="body"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><span class="meta"><span>${esc(CATEGORIES[p.category].name)} · v${esc(p.version)}</span><span class="price${p.priceType === 'paid' ? ' paid' : ''}">${fmtPrice(p)}</span></span></span></a>`;
+const card = p => `<a class="card" href="${p.slug}/" data-slug="${p.slug}">${cover(products.find(x => x.slug === p.slug), '')}<span class="body"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><span class="meta"><span>${esc(CATEGORIES[p.category].name)} · v${esc(p.version)}<span class="dlc"></span></span><span class="price${p.priceType === 'paid' ? ' paid' : ''}">${fmtPrice(p)}</span></span></span></a>`;
 const listDesc = 'Thư viện VBA của Dương VBA: Excel Add-in, code VBA, file mẫu Excel và công cụ Access giúp tự động hóa công việc văn phòng. Tải miễn phí hoặc liên hệ mua qua Zalo.';
 const catCounts = Object.fromEntries(Object.keys(CATEGORIES).map(k => [k, pub.filter(p => p.category === k).length]));
 const listing = head({ title: 'Thư viện VBA · Dương VBA', desc: listDesc, url: LIB_URL, image: `${SITE}${BASE}/og.jpg`, root: '../' }) + `
@@ -238,6 +238,7 @@ const listing = head({ title: 'Thư viện VBA · Dương VBA', desc: listDesc, 
 </main>
 <template id="empty-tpl"><div class="empty">${ic('box')}<b>__TITLE__</b>__TEXT__</div></template>
 <script type="application/json" id="lib-data">${JSON.stringify(pub).replace(/</g, '\\u003c')}</script>
+<script src="assets/luot-tai.js" defer></script>
 <script src="assets/thu-vien.js" defer></script>
 ` + foot('../') + '\n</body>\n</html>\n';
 writeFileSync(join(LIB, 'index.html'), listing);
@@ -303,7 +304,7 @@ for (const p of products) {
           <div><dt>Định dạng</dt><dd>.${esc(p.fileType)} · ${fmtSize(p.fileSize)}</dd></div>
           <div><dt>Tương thích</dt><dd>${inline(p.compatibility)}</dd></div>
           <div><dt>Cập nhật</dt><dd><time datetime="${p.updatedAt}">${fmtDate(p.updatedAt)}</time></dd></div>
-          ${stats.downloads[p.slug] ? `<div><dt>Lượt tải</dt><dd>${stats.downloads[p.slug].toLocaleString('vi-VN')}</dd></div>` : ''}
+          ${p.fileUrl ? `<div id="dl-row" hidden><dt>Lượt tải</dt><dd id="dl-count"></dd></div>` : ''}
         </dl>
       </div>
       <div class="box">
@@ -317,10 +318,13 @@ for (const p of products) {
   </div>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<script src="../assets/luot-tai.js"></script>
 <script>
 {const t=document.getElementById('toast'),say=m=>{t.textContent=m;t.classList.add('show');clearTimeout(say.k);say.k=setTimeout(()=>t.classList.remove('show'),1800)};
 const c=document.getElementById('copy'),u=c.dataset.url;
 c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);say('Đã sao chép link')}catch(e){prompt('Sao chép link:',u)}});
+const dr=document.getElementById('dl-row'),dl=document.querySelector('[data-dl]');
+if(dr&&dl&&window.dvbaLuotTai)dvbaLuotTai([dl.href]).then(m=>{if(dl.href in m){document.getElementById('dl-count').textContent=m[dl.href].toLocaleString('vi-VN');dr.hidden=false}});
 const n=document.getElementById('nshare');if(navigator.share){n.hidden=false;n.addEventListener('click',()=>navigator.share({title:document.title,url:u}).catch(()=>{}))}}
 </script>` + foot('../../') + '\n</body>\n</html>\n';
   const out = join(LIB, p.slug);

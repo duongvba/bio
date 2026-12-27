@@ -35,4 +35,16 @@
   cats.forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat; render(); }));
   q.addEventListener('input', render); price.addEventListener('change', render); sort.addEventListener('change', render);
   render();
+
+  /* Lượt tải thật từ GitHub: hiện trên thẻ và dùng cho sắp xếp "Phổ biến" */
+  const urls = data.map(p => p.fileUrl).filter(Boolean);
+  if (urls.length && window.dvbaLuotTai) dvbaLuotTai(urls).then(m => {
+    data.forEach(p => {
+      if (!(p.fileUrl in m)) return;
+      p.downloads = m[p.fileUrl];
+      const el = cards.get(p.slug)?.querySelector('.dlc');
+      if (el) el.textContent = ` · ${p.downloads.toLocaleString('vi-VN')} lượt tải`;
+    });
+    if (sort.value === 'pop') render();
+  });
 })();

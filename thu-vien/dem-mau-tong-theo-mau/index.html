@@ -59,7 +59,7 @@
           <div><dt>Định dạng</dt><dd>.xlam · 9 KB</dd></div>
           <div><dt>Tương thích</dt><dd>Microsoft Excel 2010 trở lên trên Windows có bật macro (cài dạng add-in .xlam). Không chạy trên Excel Online.</dd></div>
           <div><dt>Cập nhật</dt><dd><time datetime="2026-12-26">26/12/2026</time></dd></div>
-          
+          <div id="dl-row" hidden><dt>Lượt tải</dt><dd id="dl-count"></dd></div>
         </dl>
       </div>
       <div class="box">
@@ -73,10 +73,13 @@
   </div>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<script src="../assets/luot-tai.js"></script>
 <script>
 {const t=document.getElementById('toast'),say=m=>{t.textContent=m;t.classList.add('show');clearTimeout(say.k);say.k=setTimeout(()=>t.classList.remove('show'),1800)};
 const c=document.getElementById('copy'),u=c.dataset.url;
 c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);say('Đã sao chép link')}catch(e){prompt('Sao chép link:',u)}});
+const dr=document.getElementById('dl-row'),dl=document.querySelector('[data-dl]');
+if(dr&&dl&&window.dvbaLuotTai)dvbaLuotTai([dl.href]).then(m=>{if(dl.href in m){document.getElementById('dl-count').textContent=m[dl.href].toLocaleString('vi-VN');dr.hidden=false}});
 const n=document.getElementById('nshare');if(navigator.share){n.hidden=false;n.addEventListener('click',()=>navigator.share({title:document.title,url:u}).catch(()=>{}))}}
 </script>
 <footer><div class="wrap"><span>© 2026 Dương VBA · Giúp việc văn phòng</span><span><a href="../../thu-vien/">Thư viện VBA</a> · <a href="https://zalo.me/0979992697">Zalo 0979 992 697</a></span></div></footer>
